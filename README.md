@@ -73,4 +73,4 @@ media_visualizer/
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
