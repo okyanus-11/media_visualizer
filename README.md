@@ -1,50 +1,76 @@
 # Media Visualizer
 
-A lightweight Tkinter desktop app for image filters and live system-audio
-visualization.
+A lightweight desktop toolkit built with Python and Tkinter, combining image filters with a separate live system-audio visualizer.
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/GUI-Tkinter-444444?style=flat-square" alt="Tkinter GUI">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows">
+</p>
 
 ## Image Visualizer
 
-Open PNG, JPG or JPEG files, apply grayscale, sepia, negative and brightness
-adjustments, then save the result. Filter rendering is debounced so rapid
-slider movement does not trigger a full image render for every intermediate
-value.
-
-Choose Graphite, Midnight or Light, then use **Accent** to pick any accent
-colour. Preferences are saved locally.
+- Open PNG, JPG and JPEG images.
+- Apply grayscale, sepia and negative filters.
+- Adjust brightness and save the result.
+- Use Graphite, Midnight or Light themes with a customizable accent colour.
+- Keep appearance preferences between launches.
+- Debounce filter rendering so rapid slider changes remain responsive.
 
 ## Sound Visualizer
 
-The Sound Visualizer captures the default Windows speaker output through
-WASAPI loopback and renders a CAVA-inspired spectrum. Audio capture runs in a
-background thread; the Tkinter interface remains on its main thread and
-updates the spectrum at approximately 30 FPS.
+- Capture default Windows speaker output through WASAPI loopback.
+- Render a CAVA-inspired frequency spectrum.
+- Run audio capture in a background thread while Tkinter updates the interface on its main thread.
+- Target approximately 30 FPS.
 
-It has the same saved theme and custom accent controls.
+The Sound Visualizer is Windows-specific because it uses WASAPI loopback.
 
-Install image dependencies and run:
+## Requirements
+
+- Python 3.10+
+- Tkinter
+- Image dependencies from `requirements.txt`
+- Additional audio dependencies from `sound_requirements.txt` for the Sound Visualizer
+
+## Quick start
+
+**Image Visualizer**
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-For the Sound Visualizer, install its separate dependencies and run:
+**Sound Visualizer**
 
 ```powershell
-pip install -r sound_requirements.txt
+python -m pip install -r sound_requirements.txt
 python sound_visualizer.py
 ```
 
-Build standalone Windows executables with PyInstaller:
+## Build Windows executables
+
+Run these commands from the repository root:
 
 ```powershell
-python -m PyInstaller --noconfirm --onefile --windowed --name MediaVisualizer main.py
-python -m PyInstaller --noconfirm --onefile --windowed --name SoundVisualizer sound_visualizer.py
+python -m PyInstaller --clean --noconfirm --onefile --windowed --name MediaVisualizer main.py
+python -m PyInstaller --clean --noconfirm --onefile --windowed --name SoundVisualizer sound_visualizer.py
 ```
 
-## Installation
+## Project structure
 
-Requires Python 3.10+ and Tkinter. Install `requirements.txt` and run `python main.py` for image visualization. The separate live sound visualizer uses Windows WASAPI loopback: install `sound_requirements.txt` and run `python sound_visualizer.py`. See the [full installation guide](INSTALLATION.md) for setup and optional executable builds.
+```text
+media_visualizer/
+├── main.py
+├── sound_visualizer.py
+├── requirements.txt
+├── sound_requirements.txt
+└── build_exe.bat
+```
+
+## License
+
+See [LICENSE](LICENSE).
