@@ -9,6 +9,7 @@ from tkinter import colorchooser, filedialog, messagebox, ttk
 from PIL import Image, ImageEnhance, ImageOps, ImageTk
 
 from theme import THEMES
+from image_transforms import transform_image
 
 
 class MediaVisualizerApp:
@@ -21,6 +22,8 @@ class MediaVisualizerApp:
         self.original_image = None
         self.current_image = None
         self.rotation_degrees = 0
+        self.flip_horizontal = False
+        self.flip_vertical = False
         self.photo_image = None  # Tkinter resmi bellekten silmesin diye saklanır.
         self.image_path = ""
         self._render_job = None
@@ -97,6 +100,8 @@ class MediaVisualizerApp:
         ttk.Button(top_frame, text="Orijinale Dön", command=self.reset_image).pack(side="left", padx=8)
         ttk.Button(top_frame, text="Rotate Left", command=lambda: self.rotate_image(90)).pack(side="left", padx=(0, 4))
         ttk.Button(top_frame, text="Rotate Right", command=lambda: self.rotate_image(-90)).pack(side="left", padx=(0, 4))
+        ttk.Button(top_frame, text="Flip H", command=lambda: self.flip_image(horizontal=True)).pack(side="left")
+        ttk.Button(top_frame, text="Flip V", command=lambda: self.flip_image(vertical=True)).pack(side="left", padx=4)
         ttk.Button(top_frame, text="Kaydet", command=self.save_image).pack(side="left")
 
         ttk.Label(top_frame, text="Theme:").pack(side="left", padx=(18, 5))
@@ -152,6 +157,8 @@ class MediaVisualizerApp:
             self.filter_name.set("Normal")
             self.brightness.set(1.0)
             self.rotation_degrees = 0
+            self.flip_horizontal = False
+            self.flip_vertical = False
             self.apply_changes()
             self.info_label.config(text=f"Yüklendi: {path.split('/')[-1]}")
         except Exception as error:
@@ -174,8 +181,7 @@ class MediaVisualizerApp:
             image = ImageOps.invert(image)
 
         image = ImageEnhance.Brightness(image).enhance(self.brightness.get())
-        if self.rotation_degrees:
-            image = image.rotate(self.rotation_degrees, expand=True)
+        image = transform_image(image, self.rotation_degrees, self.flip_horizontal, self.flip_vertical)
         self.current_image = image
         self.show_image()
 
@@ -198,6 +204,15 @@ class MediaVisualizerApp:
             anchor="center",
         )
 
+    def flip_image(self, horizontal=False, vertical=False):
+        if self.original_image is None:
+            return
+        if horizontal:
+            self.flip_horizontal = not self.flip_horizontal
+        if vertical:
+            self.flip_vertical = not self.flip_vertical
+        self.apply_changes()
+
     def rotate_image(self, degrees):
         """Rotate the current image in 90-degree increments."""
         if self.original_image is None:
@@ -213,6 +228,8 @@ class MediaVisualizerApp:
         self.filter_name.set("Normal")
         self.brightness.set(1.0)
         self.rotation_degrees = 0
+        self.flip_horizontal = False
+        self.flip_vertical = False
         self.apply_changes()
         self.info_label.config(text="Orijinal görsele dönüldü.")
 
